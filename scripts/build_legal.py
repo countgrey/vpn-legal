@@ -158,7 +158,7 @@ def main() -> int:
 </header>
 <nav class="tabs">{nav}</nav>
 {chr(10).join(parts)}
-<footer>{html.escape(cfg.get('LEGAL_NAME') or 'Оператор сервиса не указан')} · {html.escape(cfg.get('LEGAL_EMAIL') or '')}</footer>
+<footer>{html.escape(', '.join(x for x in (cfg.get('LEGAL_NAME'), cfg.get('LEGAL_EMAIL')) if x) or brand)} · редакция от {html.escape(cfg.get('DATE',''))}</footer>
 </div>
 </body>
 </html>
